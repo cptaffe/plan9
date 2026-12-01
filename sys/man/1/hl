@@ -61,9 +61,11 @@ refuses colors for text that has since changed,
 and
 .I hl
 colors that text again from that same edit after the next edits.
-A Get, an edit whose text
+An insert whose text
 .B rdevent
-leaves out, or a program that has lost the document
+leaves out has its text read from the body under the insert's
+.BR seq .
+A Get, such an insert after which the body has moved on, or a program that has lost the document
 has
 .I hl
 give the body again.
