@@ -37,11 +37,7 @@ enum{
 };
 Rune	snarfrune[NSnarf+1];
 
-char		*fontnames[2] =
-{
-	"/lib/font/bit/lucsans/euro.8.font",
-	"/lib/font/bit/lucm/unicode.9.font"
-};
+char		*fontnames[2];
 
 Command *command;
 
@@ -69,6 +65,9 @@ threadmain(int argc, char *argv[])
 	Display *d;
 
 	rfork(RFENVG|RFNAMEG);
+
+	fontnames[0] = getenv("font");
+	fontnames[1] = getenv("fixfont");
 
 	ncol = -1;
 
@@ -135,6 +134,13 @@ threadmain(int argc, char *argv[])
 		fprint(2, "usage: acme -a -c ncol -d dumpfile -f fontname -F fixedwidthfontname -l loadfile -S srvname\n");
 		threadexitsall("usage");
 	}ARGEND
+
+	if(fontnames[0] == nil){
+		fprint(2, "acme: no font: set $font or use -f\n");
+		threadexitsall("font");
+	}
+	if(fontnames[1] == nil)
+		fontnames[1] = fontnames[0];
 
 	fontnames[0] = estrdup(fontnames[0]);
 	fontnames[1] = estrdup(fontnames[1]);
