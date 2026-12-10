@@ -54,6 +54,16 @@ use a set of files served by
 these are discussed in
 .IR acme (4).
 .PP
+The fonts are
+.IR font 's
+and
+.IR fixfont 's
+from the environment, which termrc sets and a profile may change, unless
+.I -f
+and
+.I -F
+say; without either, acme exits saying so.
+.PP
 Any named
 .I files
 are read into
